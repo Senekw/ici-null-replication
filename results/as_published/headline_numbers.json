@@ -1,0 +1,305 @@
+{
+  "spec": "config/as_published.yaml",
+  "library": {
+    "n_signatures": 102,
+    "n_canonical": 12,
+    "n_iobr": 90,
+    "n_negative_direction": 15
+  },
+  "performance": {
+    "n_tests": 1463,
+    "tests_per_cancer_type": {
+      "Bladder": 101,
+      "Esophageal": 45,
+      "Gastric": 101,
+      "Kidney": 204,
+      "Lung": 303,
+      "Melanoma": 709
+    },
+    "mean_auroc": 0.5489369946165359,
+    "median_auroc": 0.5486086650228954,
+    "frac_tests_below_0_55": 0.5037593984962406,
+    "top_signature": "T_cell_inflamed_GEP_Ayers_et_al",
+    "top_signature_mean_auroc": 0.649005173960596,
+    "top3_mean_auroc": 0.6451594519923457,
+    "top34_mean_auroc": {
+      "T_cell_inflamed_GEP_Ayers_et_al": 0.649005173960596,
+      "CD_8_T_effector": 0.6467790243321333,
+      "Exhausted_CD8_Danaher_et_al": 0.6396941576843079,
+      "Chemokine12_Messina": 0.6387934025228273,
+      "IFNG_6gene_Ayers": 0.6385140572072862,
+      "Cytolytic_Activity_Rooney_et_al": 0.6333680830144482,
+      "CYT_Rooney": 0.6333680830144482,
+      "CD8_Rooney_et_al": 0.6329266408544411,
+      "Co_inhibition_T_cell_Rooney_et_al": 0.63098820499873,
+      "Roh_immune": 0.6308656442211877,
+      "MHC_Class_I_Rooney_et_al": 0.6298079563029206,
+      "T_cells_Bindea_et_al": 0.6294032253682913,
+      "TIS_18gene_Ayers_GEP": 0.6285068850919574,
+      "Immune_Checkpoint": 0.6222895398581408,
+      "TMEscoreA_CIR": 0.6219202715540889,
+      "PDCD1": 0.6168134300900139,
+      "TLS_Cabrita": 0.6153208918499243,
+      "Cytotoxic_cells_Bindea_et_al": 0.6127150066008232,
+      "APM": 0.6125393315606933,
+      "MHC_I": 0.6109103056764893,
+      "CTLA4": 0.6097790080630594,
+      "B_cells_Rooney_et_al": 0.6076468868899811,
+      "PDL1_CD274": 0.603496551808857,
+      "Co_inhibition_APC_Rooney_et_al": 0.5993276181408317,
+      "MHC_II": 0.5989037975147348,
+      "Co_stimulation_T_cell_Rooney_et_al": 0.5956702248256732,
+      "B_cells_Bindea_et_al": 0.5940561931713806,
+      "pDCs_Rooney_et_al": 0.5920062594061377,
+      "NK_cells_Rooney_et_al": 0.5901034058219782,
+      "Histones": 0.5858617245753168,
+      "Type_I_IFN_Reponse_Rooney_et_al": 0.582209996033569,
+      "Natural_Killer_Cell_Cytotoxicity_Li_et_al": 0.5801357154158975,
+      "Treg_Rooney_et_al": 0.5770974890126936,
+      "aDC_Bindea_et_al": 0.5749157952629044
+    },
+    "mean_gene_coverage": 0.9179225598409934,
+    "median_gene_coverage": 1.0
+  },
+  "single_axis": {
+    "pc1_var_explained_mean": 0.5463119144101137,
+    "pc1_var_explained_max": 0.75675562233585,
+    "pc1_corr_gep_mean": 0.7901058931409595,
+    "venet": {
+      "r": 0.7886653822774625,
+      "r2": 0.6219930852028561,
+      "p": 7.523116896914467e-23,
+      "n": 102
+    }
+  },
+  "ssgsea": {
+    "cohorts_with_scores": [
+      "Braun",
+      "Gide",
+      "Hugo",
+      "Jung",
+      "Kim",
+      "Limagne1",
+      "Limagne2",
+      "Liu",
+      "Mariathasan",
+      "Miao1",
+      "Puch",
+      "Riaz",
+      "VanDenEnde",
+      "Van_Allen"
+    ],
+    "cohorts_without_scores": [
+      "Nathanson"
+    ],
+    "scoring_method_agreement": {
+      "pearson_r": 0.9343150842246182,
+      "spearman_rho": 0.9253265479219677,
+      "n": 102
+    },
+    "pc1_var_explained_mean": 0.39810690704099516,
+    "venet": {
+      "r": 0.90338269514827,
+      "r2": 0.816100293893352,
+      "p": 1.489635489617013e-38,
+      "n": 102
+    }
+  },
+  "confound": {
+    "cohorts": [
+      "Braun",
+      "Gide",
+      "Hugo",
+      "Jung",
+      "Kim",
+      "Limagne1",
+      "Limagne2",
+      "Liu",
+      "Mariathasan",
+      "Miao1",
+      "Puch",
+      "Riaz",
+      "VanDenEnde",
+      "Van_Allen"
+    ],
+    "axis_corr_estimate_immune_mean": 0.628865517790735,
+    "axis_corr_tumor_purity_mean": -0.6707186436304294,
+    "estimate_immune_mean_auroc": 0.6237667521331964,
+    "mean_auroc_raw": 0.5488490026264858,
+    "mean_auroc_after_removing_infiltration": 0.5035483346379713,
+    "best10_mean_auroc": 0.6395521409137752
+  },
+  "null_calibration": {
+    "n_tests": 1463,
+    "seed": 20260705,
+    "n_beating_null_p05": 443,
+    "frac_beating_null_p05": 0.3028024606971975,
+    "canonical_beats": 81,
+    "canonical_tests": 173,
+    "frac_canonical_beating_null": 0.4682080924855491,
+    "canonical_beats_over_12x15": 0.45,
+    "median_observed_auroc": 0.5486086650228954,
+    "median_null_q95": 0.6221719457013575,
+    "mean_observed_auroc": 0.5489369946165359,
+    "mean_null_auroc": 0.4889284776833206,
+    "n_signatures_fdr05_positive": 68,
+    "beats_by_cohort": {
+      "Braun": [
+        33,
+        102
+      ],
+      "Gide": [
+        64,
+        101
+      ],
+      "Hugo": [
+        21,
+        101
+      ],
+      "Jung": [
+        53,
+        101
+      ],
+      "Kim": [
+        47,
+        101
+      ],
+      "Limagne1": [
+        20,
+        101
+      ],
+      "Limagne2": [
+        16,
+        101
+      ],
+      "Liu": [
+        65,
+        101
+      ],
+      "Mariathasan": [
+        14,
+        101
+      ],
+      "Miao1": [
+        2,
+        102
+      ],
+      "Nathanson": [
+        2,
+        101
+      ],
+      "Puch": [
+        33,
+        102
+      ],
+      "Riaz": [
+        40,
+        101
+      ],
+      "VanDenEnde": [
+        9,
+        45
+      ],
+      "Van_Allen": [
+        24,
+        102
+      ]
+    },
+    "beats_by_cancer_type": {
+      "Bladder": [
+        14,
+        101
+      ],
+      "Esophageal": [
+        9,
+        45
+      ],
+      "Gastric": [
+        47,
+        101
+      ],
+      "Kidney": [
+        35,
+        204
+      ],
+      "Lung": [
+        89,
+        303
+      ],
+      "Melanoma": [
+        249,
+        709
+      ]
+    },
+    "seed_spread": {
+      "n_seeds": 10,
+      "beats": [
+        434,
+        446
+      ],
+      "canonical_rate": [
+        0.4508670520231214,
+        0.4682080924855491
+      ],
+      "fdr_positive": [
+        66,
+        70
+      ]
+    }
+  },
+  "ceiling": {
+    "loco_auroc": {
+      "gep_axis": 0.5972176308539945,
+      "gep_plus_estimate_immune": 0.5839228650137741,
+      "full_panel_plus_infiltration": 0.5519889807162535,
+      "full_panel": 0.5543801652892562,
+      "estimate_immune": 0.5568429752066115,
+      "random_panel_mean_over_seeds": 0.48230881542699733
+    },
+    "gep_axis_ci": [
+      0.5584484905928342,
+      0.6710447578161941
+    ],
+    "random_panel": {
+      "n_seeds": 20,
+      "mean": 0.48230881542699733,
+      "sd": 0.03361137381198663,
+      "min": 0.4056088154269972,
+      "max": 0.5345674931129477
+    },
+    "in_cohort_best_selected": 0.7601984750598214,
+    "within_cohort_cv_panel": {
+      "by_seed": [
+        0.6102707826969609,
+        0.6204582844420957,
+        0.6172480468412741,
+        0.6238521757467993
+      ],
+      "min": 0.6102707826969609,
+      "max": 0.6238521757467993
+    },
+    "optimism_gap": 0.16298084420582692
+  },
+  "strict_responder": {
+    "cohorts_evaluable": [
+      "Braun",
+      "Gide",
+      "Hugo",
+      "Kim",
+      "Liu",
+      "Mariathasan",
+      "Miao1",
+      "Puch",
+      "Riaz",
+      "Van_Allen"
+    ],
+    "top_k": 3,
+    "top_signatures": [
+      "T_cell_inflamed_GEP_Ayers_et_al",
+      "CD_8_T_effector",
+      "Exhausted_CD8_Danaher_et_al"
+    ],
+    "standard_mean_auroc": 0.6451594519923457,
+    "strict_mean_auroc": 0.633624973082535
+  }
+}

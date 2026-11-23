@@ -1,0 +1,7 @@
+type,rate,tests,k_beat
+Gastric,0.4757,101,48
+Melanoma,0.3499,709,248
+Lung,0.2939,303,89
+Esophageal,0.2219,45,10
+Kidney,0.1761,204,36
+Bladder,0.1477,101,15

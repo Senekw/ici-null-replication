@@ -1,0 +1,166 @@
+# The analysis specification recovered from the submitted manuscript.
+#
+# The original analysis code was lost. Everything in this file was inferred
+# from the manuscript's own figures and text, then checked by recomputing the
+# figure values from the raw ORCESTRA cohorts. `evidence` records what each
+# choice rests on; docs/WHY_THE_NUMBERS.md gives the full argument and
+# forensics/ holds the supporting tables.
+#
+# This is NOT the recommended analysis. Several choices below are defects
+# that config/analysis_config.yaml (the corrected pipeline) fixes. They are
+# reproduced here only so that the manuscript's numbers can be regenerated
+# and each one traced to its cause.
+#
+# Confidence levels used below:
+#   exact      recomputed values match the figure at the figure's precision
+#   best-fit   several alternatives fit; this one fits best or is the
+#              published default, and the effect of the ambiguity is stated
+#   unresolved no tested alternative reproduces the published value
+
+seed: 20260705
+
+expression:
+  harmonize_symbols: false        # exact: Histones is scorable in only 4 cohorts,
+                                  # which gives 1,463 tests and Fig 8B's per-type counts
+  universe: all_measured_genes    # exact within Monte Carlo error: per-cohort
+                                  # null-beating counts (Fig 3C / 8B)
+
+library:
+  # 90 IOBR sets = union of these sig_group categories, restricted to names
+  # present in signature_collection (IOBR 2.2.4). evidence: all 23 IOBR names
+  # printed in Fig 3A are in this union and reproduce to <= 0.0004; the only
+  # two members of the wider 13-group union with no ink at their predicted
+  # position in Fig 4C are the two sets the `NK` group adds.
+  iobr_groups:
+    - tumor_signature
+    - io_biomarkers
+    - immu_microenvironment
+    - immu_suppression
+    - immu_exclusion
+    - immu_exhaustion
+    - TCR_BCR
+    - Rooney_et_al
+    - Bindea_et_al
+    - Li_et_al
+    - EMT
+    - Peng_et_al
+  # Sets scored with direction -1. evidence: every point with negative axis
+  # alignment in Fig 4C is matched one-to-one by flipping exactly these sets;
+  # WNT_target's positive-direction position has no ink and its
+  # negative-direction position is the only otherwise-unexplained ink blob.
+  negative_direction:
+    - CAF_Peng_et_al
+    - EMT1
+    - EMT2
+    - EMT3
+    - ICB_resistance_Peng_et_al
+    - MDSC_Peng_et_al
+    - MDSC_Wang_et_al
+    - Neutrophils_Bindea_et_al
+    - Neutrophils_Rooney_et_al
+    - Pan_F_TBRs
+    - TAM_Peng_et_al
+    - TGFb_Family_Member_Li_et_al
+    - TMEscoreB_CIR
+    - T_cell_regulatory_Peng_et_al
+    - WNT_target
+  canonical:
+    TIS_18gene_Ayers_GEP:
+      genes: [CCL5, CD27, CD274, CD276, CD8A, CMKLR1, CXCL9, CXCR6, HLA-DQA1,
+              HLA-DRB1, HLA-E, IDO1, LAG3, NKG7, PDCD1LG2, PSMB10, STAT1, TIGIT]
+      pmid: 28650338
+      confidence: exact           # Fig 3A 0.6288, recomputed 0.6285
+    IFNG_6gene_Ayers:
+      genes: [IDO1, CXCL10, CXCL9, HLA-DRA, STAT1, IFNG]
+      pmid: 28650338
+      confidence: exact           # Fig 6 forest plot, all 14 cohorts
+    CYT_Rooney:
+      genes: [GZMA, PRF1]
+      pmid: 25594174
+      confidence: exact           # Fig 3A 0.6336, recomputed 0.6334
+    Chemokine12_Messina:
+      genes: [CCL2, CCL3, CCL4, CCL5, CCL8, CCL18, CCL19, CCL21, CXCL9,
+              CXCL10, CXCL11, CXCL13]
+      pmid: 22826636
+      confidence: exact           # Fig 3A 0.6390, recomputed 0.6388
+    TLS_Cabrita:
+      # The 7-gene TLS-hallmark list from Cabrita 2020, not the 9-gene list.
+      genes: [CCL19, CCL21, CXCL13, CCR7, CXCR5, SELL, LAMP3]
+      pmid: 31942071
+      confidence: exact           # Fig 4C (0.817, 0.6155), recomputed (0.817, 0.6153)
+    TLS_9gene_Cabrita:
+      # The twelfth canonical entry. Its original name is not printed in any
+      # figure. The manuscript's Methods attribute a TLS signature to
+      # Prabhakaran 2017, but the gene list that reproduces the figure is
+      # Cabrita 2020's 9-gene TLS signature.
+      genes: [CD79B, CD1D, CCR6, LAT, SKAP1, CETP, EIF1AY, RBP5, PTGDS]
+      pmid: 31942071
+      confidence: exact           # Fig 4C (0.637, 0.5551), recomputed (0.636, 0.5552)
+    MHC_I:
+      # Hand-encoded list not recovered. 33 of 6,885 plausible MHC class I
+      # lists fit Fig 4C within tolerance and none is confirmed by the other
+      # figures, so the curated SignatureSets list is used unfitted.
+      genes: [B2M, HLA-A, HLA-B, HLA-C, HLA-E, HLA-F, TAP1, TAP2]
+      pmid: 33028655
+      confidence: unresolved      # Fig 3A 0.6144, this list 0.6109
+    MHC_II:
+      genes: [HLA-DRA, HLA-DRB1, HLA-DPA1, HLA-DPB1, HLA-DQA1, HLA-DQB1, CIITA]
+      pmid: 33028655
+      confidence: best-fit        # Fig 4C (0.825, 0.5989), recomputed (0.824, 0.5989);
+                                  # two other 8-9 gene lists fit within 0.008 / 0.0004
+    PDL1_CD274: {genes: [CD274], pmid: 25428504, confidence: exact}
+    PDCD1: {genes: [PDCD1], pmid: 25428504, confidence: exact}
+    CTLA4: {genes: [CTLA4], pmid: 25428504, confidence: exact}
+    Roh_immune:
+      # Hand-encoded list not recovered exactly; the curated 41-gene
+      # SignatureSets list is used unfitted.
+      genes: [CCL3, CCL4, CCL5, CCR5, CXCL10, CXCL11, CXCL9, GNLY, GZMA, GZMB,
+              HLA-A, HLA-B, HLA-C, HLA-DMA, HLA-DMB, HLA-DOA, HLA-DOB, HLA-DPA1,
+              HLA-DPB1, HLA-DQA1, HLA-DQA2, HLA-DQB1, HLA-DRA, HLA-DRB1, HLA-E,
+              HLA-F, HLA-G, HLA-H, ICAM1, ICAM2, ICAM3, ICAM4, ICAM5, IFNG,
+              IFNGR1, IFNGR2, IRF1, PRF1, PSMB9, STAT1, VCAM1]
+      pmid: 28251903
+      confidence: unresolved      # Fig 3A 0.6329, this list 0.6309
+
+axis:
+  # exact: this is IOBR's 18-gene list, not the Ayers TIS. Fig 6 forest plot
+  # matches in all 15 cohorts.
+  reference_signature: T_cell_inflamed_GEP_Ayers_et_al
+  venet_include_reference: true   # exact: Results text reports n=102
+
+ssgsea:
+  alpha: 0.25
+  gene_space: all_measured_genes
+  weight: abs_expression          # |log2-TPM|^alpha, not rank^alpha
+  statistic: sum                  # sum of (P_hit - P_miss), Barbie-style
+  sample_sort: argsort_reversed   # np.argsort(x)[::-1]; decides tie order
+  # Rows are in mean-descending order where duplicate symbols were collapsed
+  # and in native order otherwise. evidence: Fig 5C immune correlations,
+  # mean |diff| 0.0008 over 14 cohorts. Row order within tied means is
+  # approximated from the de-duplicated matrix; see docs.
+  row_order: mean_desc_if_duplicates
+  nan_policy: propagate           # Nathanson has NaNs in every sample -> no ssGSEA scores
+  confidence: best-fit
+
+estimate:
+  symbols: original_2013          # WISP1, GPR124, LPPR4, TXNDC3, ODZ4, FYB
+  purity: negative_sum            # -(immune + stromal); 13 of 14 cohorts within ~0.01
+  purity_confidence: best-fit     # VanDenEnde (one stromal gene measured) is unresolved
+
+null_model:
+  n_draws: 1000
+  size_matching: realized
+  flip_random_sets_for_negative_signatures: false   # defect; see docs
+  p_value: "(hits + 1) / (draws + 1), hits = null >= observed"
+  canonical_rate_denominator: scored_tests
+
+ceiling:
+  model: l2_logistic
+  C: 0.3
+  missing_features: train_mean    # zero after scaling on the training cohorts
+  estimate_feature: within_cohort_z
+  random_panel: per_cohort_draws  # defect; see docs
+  cluster_bootstrap_n: 2000
+
+robustness:
+  top_k_for_strict_responder: 3
