@@ -2,6 +2,6 @@ predictor,n_features,loco_auroc,ci_low,ci_high,standardization
 gep_axis_train_standardized,1,0.6053122032288699,0.5569196375655469,0.6736734740036286,training_cohorts
 gep_axis,1,0.6018162393162393,0.5550914502022886,0.6698390230588613,within_cohort
 estimate_immune,1,0.5874406457739791,,,within_cohort
-full_panel_plus_infiltration,102,0.5764245014245014,,,
-full_panel,101,0.564025403608737,,,
-random_panel,102,0.5169990503323837,,,
+full_panel_plus_infiltration,100,0.5800035612535612,,,
+full_panel,99,0.5670049857549857,,,
+random_panel,102,0.507911918328585,,,

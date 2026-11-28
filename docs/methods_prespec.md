@@ -1,5 +1,14 @@
 # Pre-specified analysis plan
 
+> **Provenance of this plan (added 2026-11-28).** The inclusion criteria G1-G3 were written
+> down in the original analysis session on 5 July 2026 at 19:18 UTC, before the first AUROC
+> was computed at 19:34 UTC; the timestamped session log is public in the OSF project
+> (https://doi.org/10.17605/OSF.IO/EPM8Y, `code/as_run/`, cells 025 and 052). This document
+> itself was written later the same day, and nothing was registered publicly in advance: the
+> OSF project and its registration date from 7 July 2026. "Pre-specified" below therefore
+> means fixed before performance was computed within that session, not pre-registered.
+> Two rules were added after results existed and are recorded as deviations D5 and D6.
+
 This document records the analysis decisions that were fixed **before any
 performance metric was computed**, and every deviation from them. It is
 the audit trail for the claim that the null result is not the product of
@@ -47,7 +56,8 @@ Every cohort's criterion values — pass or fail — are written to
 `results/cohort_gate.csv`. Exclusions are reported with their failing
 criterion rather than omitted.
 
-**A note on G3 in practice.** At least one compendium cohort
+**A note on G3 in practice (superseded 2026-11-28 by deviation D5, which
+excludes this cohort through gate criterion G4).** At least one compendium cohort
 (`ICB_VanDenEnde`) is distributed as a sparse assay: ~31,000 rows of which
 1,365 are protein-coding, so most signature gene sets have near-zero
 coverage. It passes G1/G2 and is retained for the per-signature and null
@@ -132,7 +142,8 @@ dropped, and each row carries `n_genes_published`, `n_genes_covered` and
 
 The threshold sets the denominator of the headline "N of M tests beat the
 null" claim, so it is worth stating what it excludes and what a different
-choice would do. On the 15 passing cohorts (a 15 × 102 = 1,530 grid):
+choice would do. On the 15 cohorts passing G1-G3 (a 15 × 102 = 1,530 grid;
+see D5 and D6 for the rules now in force):
 
 | rule | evaluable mean-z tests |
 |------|------------------------|
@@ -227,8 +238,8 @@ a post-hoc reassurance.
 
 ## 9. Deviations from the pre-specification
 
-Four, all corrections of implementation defects rather than changes of
-analytic intent. Each was found by a failing check and is covered by a test;
+Six. D1-D4 are corrections of implementation defects rather than changes of
+analytic intent; D5 and D6 are rules added after results existed. Each was found by a failing check and is covered by a test;
 `docs/reproduction_report.md` gives the effect of each on the headline
 numbers.
 
@@ -266,6 +277,26 @@ where the relationship between infiltration and purity inverts. Only the
 ranking is used by §7, and the rank mapping preserves it exactly. Effect:
 `corr(axis, tumor purity)` changes slightly; its sign and interpretation do
 not.
+
+**D5 -- gate criterion G4 added (2026-11-28): at least 10,000 measured protein-coding
+genes.** G3 counts every measured gene. The deposited `ICB_VanDenEnde` object (Zenodo
+10.5281/zenodo.7332295, md5-verified) passes it with 17,177 expressed genes, but only
+1,364 of its 29,148 gene symbols are protein-coding; the rest are pseudogenes and
+non-coding RNAs, and ACTB, GAPDH, PTPRC and CD8A are absent by Ensembl identifier as well
+as by symbol, so no symbol mapping can recover them. G3's stated purpose, a full or
+near-full transcriptome so that signatures and random sets are comparable, is not met.
+The other 14 gate-passing cohorts hold 16,737 to 20,237 protein-coding genes
+(`results/cohort_gate.csv`, column `n_protein_coding_genes`). Effect: 14 cohorts instead
+of 15; tests beating the null 27.3% of 1,470 -> 27.6% of 1,424;
+signatures FDR-positive when pooled 57 -> 56. The 15-cohort tables are in
+git history (commit 89e623b).
+
+**D6 -- coverage rule tightened (2026-11-28): at least half of a signature's genes must
+be measured (`scoring.min_coverage_fraction: 0.5`).** Under D1 a multi-gene signature
+could be scored from a single gene. Single-gene markers are unaffected. With 15 cohorts
+the rule would have removed 46 tests, 44 of them in VanDenEnde; in the 14 cohorts it
+removes 2 (`Tgd_Bindea_et_al` in Mariathasan, 2 of 6 genes; `Interferons_Li_et_al`
+in Liu, 5 of 17).
 
 No parameter was changed in order to move a number toward the manuscript.
 Where the pipeline and the paper disagree after these fixes, the

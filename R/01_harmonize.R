@@ -81,15 +81,22 @@ for (f in files) {
   rd  <- rowData(se)
   sym <- if ("gene_name" %in% colnames(rd)) as.character(rd$gene_name)
          else rownames(a)
+  # Gene biotype, where the object carries one. Needed by gate criterion G4
+  # (measured protein-coding genes): a row count alone cannot tell a
+  # whole-transcriptome matrix from one that is mostly non-coding.
+  gtype <- if ("gene_type" %in% colnames(rd)) as.character(rd$gene_type)
+           else rep(NA_character_, length(sym))
   keep <- !is.na(sym) & nzchar(sym)
-  a <- a[keep, , drop = FALSE]; sym <- sym[keep]
+  a <- a[keep, , drop = FALSE]; sym <- sym[keep]; gtype <- gtype[keep]
 
   # collapse duplicate symbols by maximum mean expression
   mm  <- rowMeans(a, na.rm = TRUE)
   ord <- order(sym, -mm)
-  a   <- a[ord, , drop = FALSE]; sym <- sym[ord]
+  a   <- a[ord, , drop = FALSE]; sym <- sym[ord]; gtype <- gtype[ord]
   dup <- duplicated(sym)
   a   <- a[!dup, , drop = FALSE]
+  n_pc <- if (all(is.na(gtype))) NA_integer_
+          else sum(gtype[!dup] == "protein_coding", na.rm = TRUE)
   rownames(a) <- sym[!dup]
   a <- a[order(rownames(a)), , drop = FALSE]
 
@@ -131,7 +138,7 @@ for (f in files) {
 
   inv[[length(inv) + 1]] <- data.frame(
     cohort = cohort, assay = which[1],
-    n_samples = ncol(a), n_genes = nrow(a),
+    n_samples = ncol(a), n_genes = nrow(a), n_protein_coding = n_pc,
     n_response_labeled = n_lab, n_responder = n_r, n_nonresponder = n_nr,
     minority_class = min(n_r, n_nr),
     n_with_os = n_os,

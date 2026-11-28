@@ -72,7 +72,16 @@ def main() -> None:
     add("cohorts_with_fewer_than_40_labeled", int((g.n_response_labeled < 40).sum()), "cohort_gate")
     add("tests_mean_z", len(mz), "perf_per_sig_cohort")
     add("tests_ssgsea", len(ss), "perf_per_sig_cohort")
-    add("tests_mean_z_VanDenEnde", int((mz.cohort == "VanDenEnde").sum()), "perf_per_sig_cohort")
+    add("tests_grid", len(g) * len(prov), "cohort_gate + signature_provenance")
+    allg = gate.set_index("cohort")
+    add("cohorts_passing_G1_to_G3", int((allg.G1_min_labeled & allg.G2_min_minority
+                                         & allg.G3_min_genes).sum()), "cohort_gate")
+    add("VanDenEnde_protein_coding_genes", int(allg.loc["VanDenEnde", "n_protein_coding_genes"]), "cohort_gate")
+    add("VanDenEnde_gene_symbols",
+        int(pd.read_csv(RES / "cohort_inventory.csv").set_index("cohort").loc["VanDenEnde", "n_genes"]),
+        "cohort_inventory")
+    add("protein_coding_genes_min_passing", int(g.n_protein_coding_genes.min()), "cohort_gate")
+    add("protein_coding_genes_max_passing", int(g.n_protein_coding_genes.max()), "cohort_gate")
     add("mean_auroc", mz.auroc.mean(), "perf_per_sig_cohort")
     add("median_auroc", mz.auroc.median(), "perf_per_sig_cohort")
     add("frac_tests_below_0.55", (mz.auroc < 0.55).mean(), "perf_per_sig_cohort")
@@ -107,6 +116,18 @@ def main() -> None:
     add("signatures_fdr05_vs_null", int(pool.beats_null_fdr05.sum()), "null_pooled")
     add("canonical_signatures_fdr05_vs_null",
         int(pool[pool.collection == "canonical"].beats_null_fdr05.sum()), "null_pooled")
+    for tag in ("seed1", "seed42", "strict"):
+        f = RES / f"null_results_{tag}.csv"
+        if not f.exists():
+            continue
+        x = pd.read_csv(f)
+        add(f"{tag}:tests", len(x), f.name)
+        add(f"{tag}:cohorts", x.cohort.nunique(), f.name)
+        add(f"{tag}:labeled_patients",
+            int((x.groupby("cohort").n_pos.max() + x.groupby("cohort").n_neg.max()).sum()), f.name)
+        add(f"{tag}:frac_tests_beating_null_p05", x.beats_null_p05.mean(), f.name)
+        add(f"{tag}:frac_canonical_beating_null",
+            x[x.collection == "canonical"].beats_null_p05.mean(), f.name)
     add("observed_auroc_differs_perf_vs_null_n", int((d > 1e-9).sum()), "perf + null_results")
     add("observed_auroc_differs_mean_abs", d.mean(), "perf + null_results")
     add("observed_auroc_differs_max_abs", d.max(), "perf + null_results")

@@ -3,7 +3,8 @@
 Re-runnable null-calibration harness for
 
 > **Most published immunotherapy-response gene signatures do not outperform
-> random gene sets, and collapse onto a single tumor-inflammation axis**
+> random gene sets in individual cohorts and collapse onto a single
+> tumor-inflammation axis**
 > S. G. P. Lee. *Manuscript prepared for submission to PLOS ONE.*
 
 Dozens of transcriptomic signatures are proposed to predict response to
@@ -38,7 +39,7 @@ reports the corrected pipeline.
 | Use it for | New work; this is the one to cite | Explaining where each published number came from |
 | Code | `scripts/01`-`10`, `config/analysis_config.yaml` | `scripts/11`-`12`, `src/icinull/aspublished.py`, `config/as_published.yaml` |
 | Output | `results/` | `results/as_published/` |
-| Agreement with the first posted version | 26 of 37 tracked numbers within tolerance | 30 of 55 exact, 6 inside the Monte Carlo spread, 18 close, 1 unresolved |
+| Agreement with the first posted version | 24 of 37 tracked numbers within tolerance (the pipeline now analyses 14 cohorts, the first version 15) | 30 of 55 exact, 6 inside the Monte Carlo spread, 18 close, 1 unresolved |
 
 [`docs/WHY_THE_NUMBERS.md`](docs/WHY_THE_NUMBERS.md) explains how the original
 was recovered, what it did, and what should change in the manuscript.

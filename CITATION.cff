@@ -27,7 +27,8 @@ preferred-citation:
   type: article
   title: >-
     Most published immunotherapy-response gene signatures do not outperform
-    random gene sets, and collapse onto a single tumor-inflammation axis
+    random gene sets in individual cohorts and collapse onto a single
+    tumor-inflammation axis
   authors:
     - family-names: Lee
       given-names: Sean G. P.

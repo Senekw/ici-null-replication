@@ -3,6 +3,10 @@
 > traced to specific choices in the original analysis; the diagnoses below are superseded where
 > the two documents differ.
 
+> **Note, 2026-11-28.** This report describes the August 2026 run on the 15 cohorts that
+> pass G1-G3. The committed `results/` now hold the 14-cohort run (deviations D5 and D6 in
+> `methods_prespec.md`); the numbers below are kept as the record of that earlier run.
+
 # Reproduction report — full compendium
 
 All 21 ORCESTRA cohorts, 15 passing the pre-specified gate, 102 signatures,

@@ -11,6 +11,15 @@ inclusion_gate:
   min_response_labeled: 20      # G1
   min_minority_class: 5         # G2
   min_measured_genes: 10000     # G3
+  # G4 -- added 2026-11-28, AFTER results existed (deviation D5 in
+  # docs/methods_prespec.md). G3 counts every measured gene, so it can be
+  # passed by an object whose rows are mostly non-coding: the deposited
+  # ICB_VanDenEnde object holds 31,031 rows of which 1,365 are protein-coding
+  # (ACTB, GAPDH, PTPRC and CD8A are absent by Ensembl ID as well as by
+  # symbol). G3's stated purpose -- signatures and random sets drawn from a
+  # comparable universe -- is not met there, so the gate now also requires a
+  # minimum number of measured protein-coding genes.
+  min_protein_coding_genes: 10000   # G4
 
 # ---- Expression harmonization ----
 expression:
@@ -62,6 +71,11 @@ scoring:
   # different statistics and the discrepancy is unresolved -- see
   # docs/reproduction_report.md. Do not treat the mean as corroboration.
   min_genes_covered: 1
+  # Added 2026-11-28, AFTER results existed (deviation D6). A multi-gene
+  # signature represented by one or two of its genes is not that signature,
+  # so a test also requires at least this fraction of the signature's genes
+  # to be measured in the cohort. Single-gene markers are unaffected (1 of 1).
+  min_coverage_fraction: 0.5
 
 # ---- Per-signature-per-cohort evaluability ----
 evaluability:

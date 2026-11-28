@@ -40,6 +40,13 @@ def main() -> None:
             "then R/01_harmonize.R first."
         )
 
+    # Protein-coding gene counts are written by R/01_harmonize.R, which is
+    # the only step that sees each object's gene annotation.
+    inv = pd.read_csv(ROOT / "results" / "cohort_inventory.csv").set_index("cohort")
+    if "n_protein_coding" not in inv.columns:
+        raise SystemExit("results/cohort_inventory.csv has no n_protein_coding "
+                         "column -- re-run R/01_harmonize.R.")
+
     for name in cohorts:
         c = load_cohort(name, config=cfg)
         y = c.labels("primary", cfg)
@@ -53,9 +60,15 @@ def main() -> None:
         g1 = n_lab >= gate["min_response_labeled"]
         g2 = minority >= gate["min_minority_class"]
         g3 = n_genes >= gate["min_measured_genes"]
+        n_pc = inv.loc[name, "n_protein_coding"] if name in inv.index else float("nan")
+        if pd.isna(n_pc):
+            raise SystemExit(f"{name}: no gene biotype annotation, so G4 "
+                             f"cannot be evaluated.")
+        n_pc = int(n_pc)
+        g4 = n_pc >= gate["min_protein_coding_genes"]
 
         failing = [g for g, ok in
-                   (("G1", g1), ("G2", g2), ("G3", g3)) if not ok]
+                   (("G1", g1), ("G2", g2), ("G3", g3), ("G4", g4)) if not ok]
 
         os_col = "survival_time_os"
         n_os = (int(c.clin[os_col].notna().sum())
@@ -70,6 +83,7 @@ def main() -> None:
             "responder_rate": round(n_r / n_lab, 4) if n_lab else float("nan"),
             "minority_class": minority,
             "n_expressed_genes": n_genes,
+            "n_protein_coding_genes": n_pc,
             "n_with_os": n_os,
             "cancer_type": c.cancer_type,
             "primary_cancer_type": getattr(c, "primary_cancer_type", ""),
@@ -77,6 +91,7 @@ def main() -> None:
             "G1_min_labeled": g1,
             "G2_min_minority": g2,
             "G3_min_genes": g3,
+            "G4_min_protein_coding": g4,
             "passes_gate": not failing,
             "failing_criteria": ";".join(failing),
         })
@@ -113,7 +128,8 @@ def main() -> None:
         for _, r in excl.iterrows():
             print(f"  {r.cohort:<16} {r.failing_criteria:<10} "
                   f"(labeled={r.n_response_labeled}, "
-                  f"minority={r.minority_class}, genes={r.n_expressed_genes})")
+                  f"minority={r.minority_class}, genes={r.n_expressed_genes}, "
+                  f"protein-coding={r.n_protein_coding_genes})")
 
     print(f"\n-> {out}")
 

@@ -1,56 +1,56 @@
 section,claim,published,as_published,corrected,status,why
 Cohorts,cohorts in compendium,21,21,21,exact,ORCESTRA API returns 21 ICB cohorts; each .rds verified against Zenodo's md5.
-Cohorts,cohorts passing the gate,15,15,15,exact,"G1 >= 20 labeled, G2 minority class >= 5, G3 >= 10,000 measured genes."
-Cohorts,samples,1121,1121,1121,exact,Sum over the 15 passing cohorts.
-Cohorts,response-labeled,905,905,905,exact,"Per-cohort counts equal Figure 1 (22, 24, 27, 27, 28, 30, 31, 32, 38, 39, 49, 69, 112, 142, 235)."
+Cohorts,cohorts passing the gate,15,14,14,exact,"G1 >= 20 labeled, G2 minority class >= 5, G3 >= 10,000 measured genes."
+Cohorts,samples,1121,1086,1086,exact,Sum over the 15 passing cohorts.
+Cohorts,response-labeled,905,873,873,exact,"Per-cohort counts equal Figure 1 (22, 24, 27, 27, 28, 30, 31, 32, 38, 39, 49, 69, 112, 142, 235)."
 Cohorts,with overall survival,862,862,862,exact,Nine cohorts carry OS.
-Cohorts,pooled responder rate,0.33,0.3315,0.3315,exact,300 responders of 905.
-Cohorts,cancer types,6,6,6,exact,Counted by each cohort's primary tumour type.
+Cohorts,pooled responder rate,0.33,0.3299,0.3299,exact,300 responders of 905.
+Cohorts,cancer types,6,5,5,exact,Counted by each cohort's primary tumour type.
 Cohorts,"'Mariathasan n=348, Braun n=181'",348 / 181,348 / 181 samples; 235 / 142 labeled,,exact,"These are total samples (and OS counts), not the labeled counts the AUROCs use."
 Signatures,signatures (12 canonical + 90 IOBR),102,102,102,exact,90 = union of 12 IOBR sig_group categories. The rebuild used 13 groups and treated two IOBR sets as canonical.
-Signatures,signature x cohort tests,1463,1463,1470,exact,"1,530 minus 57 unscorable in VanDenEnde minus 10 for Histones, which matches gene symbols in only 4 cohorts because symbols were not harmonized. Per-cancer-type counts equal Figure 8B. Harmonizing symbols gives 1,470."
-Signatures,mean AUROC over tests,0.549,0.5489,0.5404,exact,"The rebuild scored 33 sets with negative direction; the original scored 15, so more of its tests sat above 0.5."
-Signatures,median AUROC over tests,0.548,0.5486,0.5385,near,"0.5486 against 0.548. Two canonical gene lists (MHC_I, Roh_immune) are not recovered exactly and move the median in the fourth decimal."
-Signatures,tests below 0.55,0.51,0.5038,0.534,near,"737 of 1,463 = 50.4% against 51% (746). The count is sensitive to tests sitting at 0.55; same residual cause as the median."
+Signatures,signature x cohort tests,1463,1463,1424,exact,"1,530 minus 57 unscorable in VanDenEnde minus 10 for Histones, which matches gene symbols in only 4 cohorts because symbols were not harmonized. Per-cancer-type counts equal Figure 8B. Harmonizing symbols gives 1,470."
+Signatures,mean AUROC over tests,0.549,0.5489,0.5414,exact,"The rebuild scored 33 sets with negative direction; the original scored 15, so more of its tests sat above 0.5."
+Signatures,median AUROC over tests,0.548,0.5486,0.5413,near,"0.5486 against 0.548. Two canonical gene lists (MHC_I, Roh_immune) are not recovered exactly and move the median in the fourth decimal."
+Signatures,tests below 0.55,0.51,0.5038,0.5281,near,"737 of 1,463 = 50.4% against 51% (746). The count is sensitive to tests sitting at 0.55; same residual cause as the median."
 Signatures,top signature mean AUROC,0.649,0.649,,exact,"This is IOBR's 18-gene 'T_cell_inflamed_GEP_Ayers_et_al', not the Ayers TIS list (which is a separate entry at 0.629). All 15 per-cohort values match the Figure 6 forest plot."
-Signatures,'median gene coverage 92%',0.92,mean 0.918; median 1.00,0.9445,exact,"The mean coverage over scored tests is 91.8%; the median is 100%. The statistic is the mean, labelled as the median."
-Random-signature null,tests beating the null at p<0.05,30.5% (446),30.3% (443); 434-446 over 10 seeds,27.3%,monte-carlo,"Figure 8B's bars imply exactly 446 beats. Random sets were drawn from all measured genes and were never flipped for negative-direction signatures, so 15 signatures are compared against a null centred on the wrong side of 0.5. With flipping (the corrected null) the same library gives about 28%."
-Random-signature null,canonical predictors beating the null,44.5%,46.8% (81/173); 45.1-46.8% over seeds,48.6%,near,77 of 173 would give 44.5%; the seed range reaches 78. Counting unscorable pairs as failures (denominator 12 x 15 = 180) gives 45.0% at the primary seed. The manuscript's own Robustness section reports 0.47-0.48.
-Random-signature null,median null 95th percentile,0.621,0.6222,0.6209,monte-carlo,Varies 0.620-0.624 across seeds.
-Random-signature null,mean null AUROC,0.489,0.4889,0.497,exact,"Below 0.5 because random sets track average expression, which is lower in responders in most cohorts. Only reaches 0.489 when the null is not flipped."
-Random-signature null,signatures FDR<0.05 with positive effect,68,68,57,monte-carlo,"Stouffer across cohorts, Benjamini-Hochberg. 66-70 across seeds."
+Signatures,'median gene coverage 92%',0.92,mean 0.918; median 1.00,0.9722,exact,"The mean coverage over scored tests is 91.8%; the median is 100%. The statistic is the mean, labelled as the median."
+Random-signature null,tests beating the null at p<0.05,30.5% (446),30.3% (443); 434-446 over 10 seeds,27.6%,monte-carlo,"Figure 8B's bars imply exactly 446 beats. Random sets were drawn from all measured genes and were never flipped for negative-direction signatures, so 15 signatures are compared against a null centred on the wrong side of 0.5. With flipping (the corrected null) the same library gives about 28%."
+Random-signature null,canonical predictors beating the null,44.5%,46.8% (81/173); 45.1-46.8% over seeds,48.8%,near,77 of 173 would give 44.5%; the seed range reaches 78. Counting unscorable pairs as failures (denominator 12 x 15 = 180) gives 45.0% at the primary seed. The manuscript's own Robustness section reports 0.47-0.48.
+Random-signature null,median null 95th percentile,0.621,0.6222,0.6205,monte-carlo,Varies 0.620-0.624 across seeds.
+Random-signature null,mean null AUROC,0.489,0.4889,0.4972,exact,"Below 0.5 because random sets track average expression, which is lower in responders in most cohorts. Only reaches 0.489 when the null is not flipped."
+Random-signature null,signatures FDR<0.05 with positive effect,68,68,56,monte-carlo,"Stouffer across cohorts, Benjamini-Hochberg. 66-70 across seeds."
 Random-signature null,"null-beating rate by cohort, lowest","2% (Miao, Nathanson)","Miao1 2.0%, Nathanson 2.0%",,exact,Figure 3C/8B imply 2/102 and 3/101.
 Random-signature null,"null-beating rate by cohort, highest","66% (Liu, Gide)","Liu 64.4%, Gide 63.4%",,near,"Figure implies 67/101 and 66/101. Every cohort's count is within 3 of the figure, but Gide, Kim, Jung, VanDenEnde and Nathanson come out one or two tests short at every seed tried, so a small systematic difference remains."
 Random-signature null,no cancer type exceeds 48%,47.6% (gastric),46.5% (Gastric),,near,"Gastric is the single Kim cohort: 48 of 101 in the figure, 46-47 across seeds here."
 Random-signature null,bladder and renal lowest,15-18%,"Bladder 13.9%, Kidney 17.2%",,monte-carlo,15/101 and 36/204 in the figure.
 Random-signature null,canonical rate across three seeds,0.47-0.48,0.451-0.468,,near,Pooled over scored canonical tests. Overlaps the top of the seed range.
-Single axis,"PC1 variance explained, mean",0.55,0.5463,0.5419,exact,Per-cohort values match the Figure 4A bars.
+Single axis,"PC1 variance explained, mean",0.55,0.5463,0.5554,exact,Per-cohort values match the Figure 4A bars.
 Single axis,"PC1 variance explained, max",0.76,0.7568,0.7472,exact,Limagne1.
-Single axis,"corr(PC1, T-cell-inflamed profile)",0.79,0.7901,0.8288,exact,The reference is IOBR's list. The rebuild correlated PC1 with the TIS list and got 0.83.
-Single axis,Venet Pearson r,0.79,0.7887,0.8101,exact,n=102: the reference signature is included in its own regression.
-Single axis,Venet R-squared,0.63,0.622,0.6563,near,0.622 against 0.63; r would need to be 0.7906 rather than 0.7887. Residual from the two unrecovered canonical lists.
-Infiltration confound,"corr(axis, ESTIMATE immune)",0.63,0.6289,0.6216,exact,"Average over 14 cohorts. Nathanson has missing values in every sample, which the original ssGSEA turned into no score at all; it is absent from Figure 5C."
-Infiltration confound,"corr(axis, tumor purity)",-0.68,-0.6707,-0.6294,near,Purity as -(immune + stromal) matches 13 of 14 cohorts in Figure 5C within about 0.01. VanDenEnde (one stromal gene measured) is -0.58 against -0.72 and accounts for the gap.
+Single axis,"corr(PC1, T-cell-inflamed profile)",0.79,0.7901,0.8335,exact,The reference is IOBR's list. The rebuild correlated PC1 with the TIS list and got 0.83.
+Single axis,Venet Pearson r,0.79,0.7887,0.8165,exact,n=102: the reference signature is included in its own regression.
+Single axis,Venet R-squared,0.63,0.622,0.6667,near,0.622 against 0.63; r would need to be 0.7906 rather than 0.7887. Residual from the two unrecovered canonical lists.
+Infiltration confound,"corr(axis, ESTIMATE immune)",0.63,0.6289,0.6256,exact,"Average over 14 cohorts. Nathanson has missing values in every sample, which the original ssGSEA turned into no score at all; it is absent from Figure 5C."
+Infiltration confound,"corr(axis, tumor purity)",-0.68,-0.6707,-0.6264,near,Purity as -(immune + stromal) matches 13 of 14 cohorts in Figure 5C within about 0.01. VanDenEnde (one stromal gene measured) is -0.58 against -0.72 and accounts for the gap.
 Infiltration confound,ESTIMATE immune mean AUROC,0.63,0.6238,,near,"0.624 against 0.630 over 14 cohorts. Depends on ssGSEA tie order, which is reconstructed approximately."
-Infiltration confound,best-10 mean AUROC,0.64,0.6396,0.6349,exact,Computed over the 14 cohorts with ESTIMATE scores. Over all 15 it is 0.637.
+Infiltration confound,best-10 mean AUROC,0.64,0.6396,0.6352,exact,Computed over the 14 cohorts with ESTIMATE scores. Over all 15 it is 0.637.
 Infiltration confound,mean AUROC after removing infiltration,0.503,0.5035,0.5115,exact,"Linear residual of each signature on the ESTIMATE immune score, within cohort."
 Meta-analysis,signatures meta-analyzable,100,100,99,exact,The REML fit does not converge for DDR and Molecular_Cancer_m6A.
 Meta-analysis,best pooled AUROC (95% CI),0.628 (0.563-0.689),"0.628 (0.563-0.689), T_cell_inflamed_GEP_Ayers_et_al",0.627,exact,"REML with Hartung-Knapp on logit AUROC, Hanley-McNeil standard errors."
-Meta-analysis,pooled CIs excluding 0.5,32,32,32,exact,Of the 100.
-Meta-analysis,median I-squared,15%,15.2,15.2,exact,
+Meta-analysis,pooled CIs excluding 0.5,32,32,33,exact,Of the 100.
+Meta-analysis,median I-squared,15%,15.2,14.9,exact,
 Transferable ceiling,"single axis, leave-one-cohort-out",0.594,0.5972,0.6018,near,"0.597 against 0.594. L2-logistic on the one score, standardized on the training cohorts, predictions pooled."
 Transferable ceiling,single axis 95% CI,0.562-0.658,0.558-0.671,,near,"Cohort-level bootstrap, 2,000 resamples; depends on the bootstrap stream."
 Transferable ceiling,axis + ESTIMATE immune (Fig 7A),0.582,0.5839,,near,0.584 against 0.582.
 Transferable ceiling,ESTIMATE immune alone,0.556,0.5568,0.5874,near,0.557 against 0.556. The score is z-scored within cohort before modelling; Nathanson is imputed at the training mean.
-Transferable ceiling,full 102-signature panel,0.553,0.5544,0.564,near,"0.554 against 0.553. Missing signatures (VanDenEnde, Histones) are set to the training mean."
-Transferable ceiling,panel + infiltration,0.55,0.552,0.5764,near,0.552 against 0.550.
-Transferable ceiling,random 102-gene-set panel,0.441,"mean 0.482, sd 0.034, range 0.406-0.535 over 20 seeds",0.517,monte-carlo,A single-seed value of a noisy quantity. With gene sets redrawn independently in each cohort the held-out AUROC ranges widely across seeds and 0.441 is inside it; with the same gene sets in every cohort (the corrected construction) it never falls below 0.50.
-Transferable ceiling,best signature selected within cohort,0.76,0.7602,0.7645,exact,Mean over cohorts of the highest single-signature AUROC.
-Transferable ceiling,within-cohort trained panel,0.624,0.610-0.624 over 4 fold seeds,0.6219,monte-carlo,Stratified 5-fold cross-validation inside each cohort; depends on the fold assignment.
-Transferable ceiling,optimism gap,0.17,0.163,0.163,near,"0.760 - 0.594 = 0.166, printed as 0.17. With the regenerated axis value it is 0.163."
-Robustness,"mean-z vs ssGSEA, Pearson r",0.94,0.9343,0.9357,near,0.934 against 0.94. The original ssGSEA weighted by |log2-TPM| rather than by rank and ordered tied genes by row position; 20 identifiable points in Figure 8A are matched to a mean of 0.002.
-Robustness,"mean-z vs ssGSEA, Spearman rho",0.93,0.9253,0.9359,exact,
-Robustness,Venet R-squared under ssGSEA,0.81,0.8161,0.8904,near,0.816 against 0.81. Standard rank-weighted ssGSEA gives 0.89.
-Robustness,PC1 variance explained under ssGSEA (Fig 8C),0.43,0.3981,0.4174,unresolved,"0.40 against 0.43. PCA is sensitive to the exact scores, and tie order within samples is only approximately reconstructed."
+Transferable ceiling,full 102-signature panel,0.553,0.5544,0.567,near,"0.554 against 0.553. Missing signatures (VanDenEnde, Histones) are set to the training mean."
+Transferable ceiling,panel + infiltration,0.55,0.552,0.58,near,0.552 against 0.550.
+Transferable ceiling,random 102-gene-set panel,0.441,"mean 0.482, sd 0.034, range 0.406-0.535 over 20 seeds",0.5079,monte-carlo,A single-seed value of a noisy quantity. With gene sets redrawn independently in each cohort the held-out AUROC ranges widely across seeds and 0.441 is inside it; with the same gene sets in every cohort (the corrected construction) it never falls below 0.50.
+Transferable ceiling,best signature selected within cohort,0.76,0.7602,0.7634,exact,Mean over cohorts of the highest single-signature AUROC.
+Transferable ceiling,within-cohort trained panel,0.624,0.610-0.624 over 4 fold seeds,0.6123,monte-carlo,Stratified 5-fold cross-validation inside each cohort; depends on the fold assignment.
+Transferable ceiling,optimism gap,0.17,0.163,0.162,near,"0.760 - 0.594 = 0.166, printed as 0.17. With the regenerated axis value it is 0.163."
+Robustness,"mean-z vs ssGSEA, Pearson r",0.94,0.9343,0.9374,near,0.934 against 0.94. The original ssGSEA weighted by |log2-TPM| rather than by rank and ordered tied genes by row position; 20 identifiable points in Figure 8A are matched to a mean of 0.002.
+Robustness,"mean-z vs ssGSEA, Spearman rho",0.93,0.9253,0.9363,exact,
+Robustness,Venet R-squared under ssGSEA,0.81,0.8161,0.8875,near,0.816 against 0.81. Standard rank-weighted ssGSEA gives 0.89.
+Robustness,PC1 variance explained under ssGSEA (Fig 8C),0.43,0.3981,0.4265,unresolved,"0.40 against 0.43. PCA is sensitive to the exact scores, and tie order within samples is only approximately reconstructed."
 Robustness,"top signatures, standard definition",0.645,0.6452,,exact,'Top signatures' are the top three by mean AUROC.
 Robustness,"top signatures, CR/PR vs PD",0.633,0.6336,,exact,Raw RECIST categories exist in 10 of the 15 cohorts.

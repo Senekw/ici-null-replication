@@ -11,23 +11,23 @@
   },
   "cohorts": {
     "n_evaluated": 21,
-    "n_passing_gate": 15,
-    "n_excluded": 6,
+    "n_passing_gate": 14,
+    "n_excluded": 7,
     "exclusions": {
-      "Jerby_Arnon": "G3",
+      "Jerby_Arnon": "G3;G4",
+      "VanDenEnde": "G4",
       "Padron": "G2",
       "Snyder": "G1",
-      "Hwang": "G1;G2;G3",
-      "Roh": "G1;G2;G3",
+      "Hwang": "G1;G2;G3;G4",
+      "Roh": "G1;G2;G3;G4",
       "Shiuan": "G1"
     },
-    "n_samples": 1121,
-    "n_response_labeled": 905,
+    "n_samples": 1086,
+    "n_response_labeled": 873,
     "n_with_os": 862,
-    "pooled_responder_rate": 0.331492,
+    "pooled_responder_rate": 0.329897,
     "cancer_types": [
       "Bladder",
-      "Esophageal",
       "Gastric",
       "Kidney",
       "Lung",
@@ -35,7 +35,6 @@
     ],
     "biopsy_site_labels": [
       "Bladder",
-      "Esophageal",
       "Gastric",
       "Kidney",
       "Liver",
@@ -52,28 +51,28 @@
       "anti-PD-1",
       "anti-PD-1/anti-PD-L1"
     ],
-    "n_cancer_types": 6,
+    "n_cancer_types": 5,
     "n_treatment_classes": 5
   },
   "performance": {
     "n_signatures": 102,
-    "n_tests_mean_z": 1470,
-    "mean_auroc": 0.540439,
-    "median_auroc": 0.538472,
-    "frac_tests_below_0.55": 0.534014,
+    "n_tests_mean_z": 1424,
+    "mean_auroc": 0.541435,
+    "median_auroc": 0.541307,
+    "frac_tests_below_0.55": 0.52809,
     "median_gene_coverage": 1.0,
-    "mean_gene_coverage": 0.944471,
+    "mean_gene_coverage": 0.972172,
     "best_signatures_mean_auroc": {
       "CD_8_T_effector": 0.646779,
-      "Chemokine12_Messina": 0.638793,
-      "TLS_12chemokine_Prabhakaran": 0.638793,
+      "T_cell_inflamed_GEP_Ayers_et_al": 0.642745,
       "IFNG_6gene_Ayers": 0.638514,
+      "TLS_12chemokine_Prabhakaran": 0.633826,
+      "Chemokine12_Messina": 0.633826,
       "Cytolytic_Activity_Rooney_et_al": 0.633368,
       "CD8_Rooney_et_al": 0.632927,
       "Roh_immune": 0.630866,
       "MHC_Class_I_Rooney_et_al": 0.629808,
-      "T_cells_Bindea_et_al": 0.629403,
-      "Co_inhibition_T_cell_Rooney_et_al": 0.629257
+      "T_cells_Bindea_et_al": 0.629403
     },
     "duplicate_gene_sets": [
       [
@@ -83,26 +82,26 @@
     ],
     "n_distinct_gene_sets": 101,
     "deduplicated": {
-      "n_tests_mean_z": 1455,
-      "mean_auroc": 0.539425,
-      "median_auroc": 0.5375,
-      "frac_tests_below_0.55": 0.537457
+      "n_tests_mean_z": 1410,
+      "mean_auroc": 0.540518,
+      "median_auroc": 0.539754,
+      "frac_tests_below_0.55": 0.531206
     },
-    "scoring_method_pearson_r": 0.935731,
-    "scoring_method_spearman_rho": 0.935855
+    "scoring_method_pearson_r": 0.93741,
+    "scoring_method_spearman_rho": 0.936262
   },
   "null_calibration": {
-    "n_signature_cohort_tests": 1470,
+    "n_signature_cohort_tests": 1424,
     "n_draws_per_test": 1000,
     "seed": 20260705,
     "seed_note": "base seed; per-test seeds are derived deterministically and stored in the `seed` column of null_results.csv",
-    "frac_beating_null_p05": 0.273469,
-    "frac_canonical_beating_null": 0.485549,
-    "median_observed_auroc": 0.538889,
-    "median_null_q95": 0.620856,
-    "mean_observed_auroc": 0.540714,
-    "mean_null_auroc": 0.497041,
-    "mean_advantage_over_null": 0.043661,
+    "frac_beating_null_p05": 0.275983,
+    "frac_canonical_beating_null": 0.488095,
+    "median_observed_auroc": 0.541204,
+    "median_null_q95": 0.620499,
+    "mean_observed_auroc": 0.541675,
+    "mean_null_auroc": 0.497169,
+    "mean_advantage_over_null": 0.044506,
     "null_beating_rate_by_cohort": {
       "Nathanson": 0.039216,
       "Miao1": 0.068627,
@@ -110,13 +109,12 @@
       "Hugo": 0.156863,
       "Limagne1": 0.156863,
       "Limagne2": 0.166667,
-      "VanDenEnde": 0.204545,
       "Van_Allen": 0.22549,
       "Puch": 0.27451,
-      "Mariathasan": 0.306931,
+      "Mariathasan": 0.31,
       "Kim": 0.431373,
       "Riaz": 0.431373,
-      "Liu": 0.455446,
+      "Liu": 0.46,
       "Jung": 0.480392,
       "Gide": 0.54902
     },
@@ -124,39 +122,39 @@
       0.039216,
       0.54902
     ],
-    "n_signatures_fdr05_positive": 57,
+    "n_signatures_fdr05_positive": 56,
     "n_signatures_pooled": 102
   },
   "single_axis": {
     "mean_z": {
-      "pc1_var_explained_mean": 0.541894,
+      "pc1_var_explained_mean": 0.555436,
       "pc1_var_explained_max": 0.747156,
-      "pc1_corr_gep_mean": 0.828793,
-      "venet_r": 0.810136,
-      "venet_r2": 0.65632,
-      "venet_p": 1.08e-24,
+      "pc1_corr_gep_mean": 0.833481,
+      "venet_r": 0.816545,
+      "venet_r2": 0.666746,
+      "venet_p": 2.32e-25,
       "venet_n_signatures": 101,
-      "venet_r2_reference_included": 0.661836,
+      "venet_r2_reference_included": 0.671879,
       "venet_n_signatures_reference_included": 102
     },
     "ssgsea": {
-      "pc1_var_explained_mean": 0.417407,
+      "pc1_var_explained_mean": 0.426496,
       "pc1_var_explained_max": 0.59879,
-      "pc1_corr_gep_mean": 0.870466,
-      "venet_r": 0.943593,
-      "venet_r2": 0.890368,
-      "venet_p": 2.54e-49,
+      "pc1_corr_gep_mean": 0.876803,
+      "venet_r": 0.942094,
+      "venet_r2": 0.88754,
+      "venet_p": 8.97e-49,
       "venet_n_signatures": 101,
-      "venet_r2_reference_included": 0.892141,
+      "venet_r2_reference_included": 0.889856,
       "venet_n_signatures_reference_included": 102
     }
   },
   "confound": {
-    "axis_corr_estimate_immune_mean": 0.621633,
-    "axis_corr_tumor_purity_mean": -0.629401,
-    "mean_auroc_raw": 0.540693,
-    "mean_auroc_after_removing_infiltration": 0.511508,
-    "best10_mean_auroc": 0.634851
+    "axis_corr_estimate_immune_mean": 0.625554,
+    "axis_corr_tumor_purity_mean": -0.62643,
+    "mean_auroc_raw": 0.541298,
+    "mean_auroc_after_removing_infiltration": 0.511479,
+    "best10_mean_auroc": 0.635206
   },
   "meta_analysis": {
     "n_meta_analyzable": 99,
@@ -166,25 +164,25 @@
       0.549819,
       0.697808
     ],
-    "n_ci_excluding_0.5": 32,
-    "median_I2": 15.178295,
-    "median_tau2": 0.020317
+    "n_ci_excluding_0.5": 33,
+    "median_I2": 14.930526,
+    "median_tau2": 0.019952
   },
   "ceiling": {
     "loco_auroc": {
       "gep_axis_train_standardized": 0.605312,
       "gep_axis": 0.601816,
       "estimate_immune": 0.587441,
-      "full_panel_plus_infiltration": 0.576425,
-      "full_panel": 0.564025,
-      "random_panel": 0.516999
+      "full_panel_plus_infiltration": 0.580004,
+      "full_panel": 0.567005,
+      "random_panel": 0.507912
     },
     "gep_axis_ci": [
       0.555091,
       0.669839
     ],
-    "in_cohort_best_selected": 0.76447,
-    "within_cohort_cv_panel": 0.621894,
-    "optimism_gap": 0.162654
+    "in_cohort_best_selected": 0.763412,
+    "within_cohort_cv_panel": 0.612344,
+    "optimism_gap": 0.161595
   }
 }

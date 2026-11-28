@@ -4,7 +4,7 @@ These tables are the output of a full-compendium run:
 
 * all 21 ORCESTRA cohorts downloaded from their Zenodo DOIs
   (`cohort_download_provenance.csv` records per-file md5s);
-* 15 passing the pre-specified gate (`cohort_gate.csv`, with the 6
+* 14 passing the gate, G1-G4 (`cohort_gate.csv`, with the 7
   exclusions and their failing criteria);
 * 102 signatures, 1,000 null draws per signature x cohort, seed 20260705;
 * `reconciliation_report.csv` / `docs/reproduction_report.md` compare every

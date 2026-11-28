@@ -70,12 +70,14 @@ def run_cohort(cohort: str, draws: int, seed: int, response: str) -> list:
     c = load_cohort(cohort, config=cfg)
     y = c.labels(response, cfg)
     min_cov = cfg["scoring"]["min_genes_covered"]
+    min_frac = cfg["scoring"].get("min_coverage_fraction", 0.0)
     ev = cfg["evaluability"]
 
     rows = []
     for i, (name, spec) in enumerate(sorted(sigs.items())):
         covered = [g for g in spec["genes"] if g in c.expr.index]
-        if len(covered) < min_cov:
+        if (len(covered) < min_cov
+                or len(covered) < min_frac * len(spec["genes"])):
             continue
 
         # Per-signature seed offset: every signature x cohort draw is
