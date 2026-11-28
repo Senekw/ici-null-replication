@@ -9,7 +9,7 @@ abstract: >-
 type: software
 version: 1.0.0
 license: MIT
-repository-code: "https://github.com/Senekw/A-random-signature-null-for-ICI-transcriptomic-biomarkers"
+repository-code: "https://github.com/Senekw/ici-null-replication"
 keywords:
   - immunotherapy
   - immune checkpoint inhibitor
@@ -19,10 +19,10 @@ keywords:
   - transcriptomics
 authors:
   - family-names: Lee
-    given-names: Sean G.
+    given-names: Sean G. P.
     email: seangplee@gmail.com
     orcid: "https://orcid.org/0009-0008-9188-0440"
-    affiliation: "Independent Researcher, Katy, TX, USA"
+    affiliation: "Cinco Ranch High School, Katy, TX, USA"
 preferred-citation:
   type: article
   title: >-
@@ -30,8 +30,7 @@ preferred-citation:
     random gene sets, and collapse onto a single tumor-inflammation axis
   authors:
     - family-names: Lee
-      given-names: Sean G.
+      given-names: Sean G. P.
       orcid: "https://orcid.org/0009-0008-9188-0440"
   year: 2026
-  journal: "Journal for ImmunoTherapy of Cancer"
-  notes: "Submitted."
+  notes: "Manuscript prepared for submission to PLOS ONE."

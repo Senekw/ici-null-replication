@@ -39,7 +39,7 @@
   source: signaturesets
   path: data-raw/IO/Chemokine_Messina.csv
   direction: 1
-  pmid: 22826636
+  pmid: 23097687
   reference: "Messina JL, et al. Sci Rep 2012;2:765."
 
 - name: TLS_Cabrita
@@ -82,16 +82,16 @@
   source: signaturesets
   path: data-raw/IO/MHC-I_Liu.csv
   direction: 1
-  pmid: 33028655
-  reference: "Liu D, et al. (MHC-I set as curated in SignatureSets)"
+  pmid: 31792460
+  reference: "Liu D, et al. Nat Med 2019;25:1916-27 (MHC-I set as curated in SignatureSets)."
 
 - name: MHC_II
   label: MHC class II antigen presentation
   source: signaturesets
   path: data-raw/IO/MHC-II_Liu.csv
   direction: 1
-  pmid: 33028655
-  reference: "Liu D, et al. (MHC-II set as curated in SignatureSets)"
+  pmid: 31792460
+  reference: "Liu D, et al. Nat Med 2019;25:1916-27 (MHC-II set as curated in SignatureSets)."
 
 - name: PDL1_CD274
   label: PD-L1 (CD274, single gene)

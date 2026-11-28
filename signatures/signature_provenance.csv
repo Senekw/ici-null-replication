@@ -2,12 +2,12 @@ signature,label,collection,n_genes,direction,pmid,reference,upstream_source,gene
 T_cell_inflamed_GEP_Ayers_et_al,T-cell-inflamed GEP (18-gene),canonical,18,1,28650338,"Ayers M, et al. J Clin Invest 2017;127:2930-40.",bhklab/SignatureSets:data-raw/IO/Tcell-inflamed_Ayers.csv,d86d8c3dffbecf1c
 IFNG_6gene_Ayers,Interferon-gamma (6-gene),canonical,6,1,28650338,"Ayers M, et al. J Clin Invest 2017;127:2930-40.",bhklab/SignatureSets:data-raw/IO/IFN_Ayers.csv,ef6b3af49cb2bee6
 Cytolytic_Activity_Rooney_et_al,"Cytolytic activity (GZMA, PRF1)",canonical,2,1,25594174,"Rooney MS, et al. Cell 2015;160:48-61.",bhklab/SignatureSets:data-raw/IO/CYT_Rooney.csv,5518b015a5c839eb
-Chemokine12_Messina,12-chemokine score,canonical,12,1,22826636,"Messina JL, et al. Sci Rep 2012;2:765.",bhklab/SignatureSets:data-raw/IO/Chemokine_Messina.csv,16967866b135f633
+Chemokine12_Messina,12-chemokine score,canonical,12,1,23097687,"Messina JL, et al. Sci Rep 2012;2:765.",bhklab/SignatureSets:data-raw/IO/Chemokine_Messina.csv,16967866b135f633
 TLS_Cabrita,Tertiary lymphoid structure (Cabrita),canonical,9,1,31942071,"Cabrita R, et al. Nature 2020;577:561-5.",bhklab/SignatureSets:data-raw/IO/TLS_Cabrita.csv,82e7d83fcae04d85
 TLS_12chemokine_Prabhakaran,12-chemokine TLS score (Prabhakaran),canonical,12,1,28629479,"Prabhakaran S, et al. Breast Cancer Res 2017;19:71.",bhklab/SignatureSets:data-raw/IO/Chemokine_Messina.csv,16967866b135f633
 Roh_immune,Roh immune activation,canonical,41,1,28251903,"Roh W, et al. Sci Transl Med 2017;9:eaah3560.",bhklab/SignatureSets:data-raw/IO/ImmuneScore_Roh.csv,933989db30f2f6cc
-MHC_I,MHC class I antigen presentation,canonical,8,1,33028655,"Liu D, et al. (MHC-I set as curated in SignatureSets)",bhklab/SignatureSets:data-raw/IO/MHC-I_Liu.csv,2f0fba0fe0bf1b8f
-MHC_II,MHC class II antigen presentation,canonical,13,1,33028655,"Liu D, et al. (MHC-II set as curated in SignatureSets)",bhklab/SignatureSets:data-raw/IO/MHC-II_Liu.csv,adcb08f22c2b5dbb
+MHC_I,MHC class I antigen presentation,canonical,8,1,31792460,"Liu D, et al. Nat Med 2019;25:1916-27 (MHC-I set as curated in SignatureSets).",bhklab/SignatureSets:data-raw/IO/MHC-I_Liu.csv,2f0fba0fe0bf1b8f
+MHC_II,MHC class II antigen presentation,canonical,13,1,31792460,"Liu D, et al. Nat Med 2019;25:1916-27 (MHC-II set as curated in SignatureSets).",bhklab/SignatureSets:data-raw/IO/MHC-II_Liu.csv,adcb08f22c2b5dbb
 PDL1_CD274,"PD-L1 (CD274, single gene)",canonical,1,1,25428504,Single-gene checkpoint marker.,literal (single-gene marker),5edd7b730eeba937
 PDCD1,"PD-1 (PDCD1, single gene)",canonical,1,1,25428504,Single-gene checkpoint marker.,literal (single-gene marker),da640250df258654
 CTLA4,CTLA-4 (single gene),canonical,1,1,25428504,Single-gene checkpoint marker.,literal (single-gene marker),bea64f6506b75f72

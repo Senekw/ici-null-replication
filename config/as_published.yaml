@@ -81,7 +81,7 @@ library:
     Chemokine12_Messina:
       genes: [CCL2, CCL3, CCL4, CCL5, CCL8, CCL18, CCL19, CCL21, CXCL9,
               CXCL10, CXCL11, CXCL13]
-      pmid: 22826636
+      pmid: 23097687
       confidence: exact           # Fig 3A 0.6390, recomputed 0.6388
     TLS_Cabrita:
       # The 7-gene TLS-hallmark list from Cabrita 2020, not the 9-gene list.
@@ -101,11 +101,11 @@ library:
       # lists fit Fig 4C within tolerance and none is confirmed by the other
       # figures, so the curated SignatureSets list is used unfitted.
       genes: [B2M, HLA-A, HLA-B, HLA-C, HLA-E, HLA-F, TAP1, TAP2]
-      pmid: 33028655
+      pmid: 31792460
       confidence: unresolved      # Fig 3A 0.6144, this list 0.6109
     MHC_II:
       genes: [HLA-DRA, HLA-DRB1, HLA-DPA1, HLA-DPB1, HLA-DQA1, HLA-DQB1, CIITA]
-      pmid: 33028655
+      pmid: null                  # hand-encoded list; no primary publication recorded
       confidence: best-fit        # Fig 4C (0.825, 0.5989), recomputed (0.824, 0.5989);
                                   # two other 8-9 gene lists fit within 0.008 / 0.0004
     PDL1_CD274: {genes: [CD274], pmid: 25428504, confidence: exact}

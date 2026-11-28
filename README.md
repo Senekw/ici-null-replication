@@ -4,7 +4,7 @@ Re-runnable null-calibration harness for
 
 > **Most published immunotherapy-response gene signatures do not outperform
 > random gene sets, and collapse onto a single tumor-inflammation axis**
-> S. Lee. *Submitted, Journal for ImmunoTherapy of Cancer.*
+> S. G. P. Lee. *Manuscript prepared for submission to PLOS ONE.*
 
 Dozens of transcriptomic signatures are proposed to predict response to
 immune-checkpoint inhibitors. They are rarely benchmarked against a
@@ -18,9 +18,19 @@ lines.
 
 ## Two analyses in this repository
 
-The code that produced the submitted manuscript was lost. This repository
-therefore holds two analyses of the same public data, kept separate on
-purpose.
+When this replication was carried out, the code that produced the first posted
+version of the manuscript was not available. This repository therefore holds two
+analyses of the same public data, kept separate on purpose. The manuscript
+reports the corrected pipeline.
+
+> **Note, 2026-11-28.** A log of the original analysis session (185 numbered cells,
+> run on 5 July 2026) has since been located and deposited with the OSF project
+> (https://doi.org/10.17605/OSF.IO/EPM8Y, `code/as_run/`). It has not yet been compared
+> against the as-published reconstruction in this repository. Statements here and in the
+> configuration files that the original code was lost, or that the hand-encoded `MHC_I`
+> and `Roh_immune` gene lists were not recovered, describe what was known when the
+> reconstruction was done. The corrected pipeline, which the manuscript reports, does not
+> depend on them.
 
 | | Corrected pipeline | As-published reconstruction |
 |---|---|---|
@@ -28,7 +38,7 @@ purpose.
 | Use it for | New work; this is the one to cite | Explaining where each published number came from |
 | Code | `scripts/01`-`10`, `config/analysis_config.yaml` | `scripts/11`-`12`, `src/icinull/aspublished.py`, `config/as_published.yaml` |
 | Output | `results/` | `results/as_published/` |
-| Agreement with the paper | 26 of 37 tracked numbers within tolerance | 30 of 55 exact, 6 inside the Monte Carlo spread, 18 close, 1 unresolved |
+| Agreement with the first posted version | 26 of 37 tracked numbers within tolerance | 30 of 55 exact, 6 inside the Monte Carlo spread, 18 close, 1 unresolved |
 
 [`docs/WHY_THE_NUMBERS.md`](docs/WHY_THE_NUMBERS.md) explains how the original
 was recovered, what it did, and what should change in the manuscript.
@@ -85,14 +95,16 @@ matters.
 | 10 | `scripts/10_check_manuscript.py` | reconciliation report vs the paper |
 | 11 | `scripts/11_as_published.py` | `results/as_published/*` -- the recovered original analysis |
 | 12 | `scripts/12_reconcile.py` | `results/reconciliation_full.csv`, `docs/reconciliation_table.md` |
+| 13 | `scripts/13_figures_plos.py` | `figures/plos/Fig1.tif`-`Fig8.tif` -- the manuscript figures in PLOS ONE format, including the forest plots (Fig 6) |
+| 14 | `scripts/14_manuscript_values.py` | `results/manuscript_values.csv` -- every number quoted in the PLOS ONE manuscript, computed from the committed tables |
 
 Every number quoted in the manuscript is regenerated into
 `results/headline_numbers.json`, each entry tagged with the CSV and column
 it came from. Figures read only those committed CSVs, so a figure cannot
 disagree with a table.
 
-Step 10 closes the loop: `config/manuscript_claims.yaml` lists all 37
-numbers the paper quotes, each with its path in `headline_numbers.json` and
+Step 10 closes the loop: `config/manuscript_claims.yaml` lists the 37
+numbers the first posted version of the paper quotes, each with its path in `headline_numbers.json` and
 a per-claim tolerance, and `make check` reports any that have moved beyond
 it. "Does this repository reproduce the paper" therefore has a mechanical
 answer — `make check` exits non-zero if it does not.
@@ -127,7 +139,7 @@ make smoke
 make all
 ```
 
-`make test` runs the unit tests (29 tests, no download required — they
+`make test` runs the unit tests (no download required — they
 build small synthetic matrices with known answers, including a check that
 the null is *calibrated*: random gene sets do not beat it above the
 nominal rate).
@@ -194,8 +206,9 @@ plot). It is a clean-room implementation, not a copy of a historical
 script: results regenerate from this pipeline and are internally
 consistent, but they are not byte-identical to a run of different code.
 
-`results/` and `figures/` in a fresh clone are empty. Run the pipeline to
-populate them; that is the point.
+`results/` and `figures/` hold a committed reference run of the corrected
+pipeline (see `results/README.md`). `make clean-results && make all`
+regenerates them from the public DOIs.
 
 ---
 

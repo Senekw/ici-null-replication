@@ -1,5 +1,14 @@
 # Why the numbers are the numbers
 
+> **Note, 2026-11-28.** A log of the original analysis session (185 numbered cells,
+> run on 5 July 2026) has since been located and deposited with the OSF project
+> (https://doi.org/10.17605/OSF.IO/EPM8Y, `code/as_run/`). It has not yet been compared
+> against the as-published reconstruction in this repository. Statements here and in the
+> configuration files that the original code was lost, or that the hand-encoded `MHC_I`
+> and `Roh_immune` gene lists were not recovered, describe what was known when the
+> reconstruction was done. The corrected pipeline, which the manuscript reports, does not
+> depend on them.
+
 The code that produced the submitted manuscript was lost. This document
 explains how the original analysis was recovered from the manuscript itself,
 what it turned out to have done, and where each published number comes from.

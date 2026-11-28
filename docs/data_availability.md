@@ -9,7 +9,7 @@ identifiers a reviewer or reader needs.
 
 All analysis code is openly available at
 
-    https://github.com/Senekw/A-random-signature-null-for-ICI-transcriptomic-biomarkers
+    https://github.com/Senekw/ici-null-replication
 
 under the MIT licence. The repository contains the complete pipeline
 (cohort download, harmonization, signature-library assembly, cohort gate,

@@ -32,7 +32,7 @@ dev = ["pytest>=7.4"]
 survival = ["lifelines>=0.27"]
 
 [project.urls]
-Repository = "https://github.com/Senekw/A-random-signature-null-for-ICI-transcriptomic-biomarkers"
+Repository = "https://github.com/Senekw/ici-null-replication"
 
 [tool.setuptools.packages.find]
 where = ["src"]
