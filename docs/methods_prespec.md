@@ -129,13 +129,15 @@ pre-specification: it is not to be edited to match a newer upstream
 without recording the change in §9.
 
 **Direction** is assigned a priori per signature (+1 = higher predicts
-response, −1 = higher predicts resistance) from the source publication,
-and applied as a sign on the score. Direction is **never** chosen to
+response, −1 = higher predicts resistance) by a fixed name rule
+(`NEGATIVE_PATTERNS` in `scripts/01_build_signatures.py`; see D7), and applied as a sign
+on the score. Direction is **never** chosen to
 maximize AUROC — that would guarantee AUROC ≥ 0.5 and destroy the test.
 
 **Coverage guard**: a signature × cohort test requires at least
 `scoring.min_genes_covered` of the signature's genes to be present in that
-cohort's matrix — currently **2**. Failing combinations are written to
+cohort's matrix — **1** in `config/analysis_config.yaml` (see D1), with at least half of
+the signature's genes measured (see D6). The table below describes the earlier floor of 2. Failing combinations are written to
 `results/perf_per_sig_cohort.csv` with `excluded_reason`, not silently
 dropped, and each row carries `n_genes_published`, `n_genes_covered` and
 `coverage` so the guard's effect is auditable rather than implicit.
@@ -148,7 +150,7 @@ see D5 and D6 for the rules now in force):
 | rule | evaluable mean-z tests |
 |------|------------------------|
 | ≥ 1 gene covered | 1,462 |
-| **≥ 2 genes covered (pre-specified)** | **1,396** |
+| ≥ 2 genes covered (floor described in the first draft of this document) | 1,396 |
 | ≥ 3 genes, single-gene markers excepted | 1,424 |
 
 Nearly all of the difference is one cohort: `ICB_VanDenEnde`'s sparse assay
@@ -227,7 +229,7 @@ a post-hoc reassurance.
   cohorts but one, predict the held-out cohort, pool held-out predictions,
   compute one AUROC. L2-logistic, C = 0.3, standardization fitted on
   training cohorts only. Compared predictors: the single GEP axis, a
-  single ESTIMATE immune score, the full 102-signature panel, the panel
+  single ESTIMATE immune score, the panel of the signatures scored in every cohort (99 of 102), the panel
   plus infiltration, and a size-matched random-gene-set panel. CI by
   cohort-level (cluster) bootstrap, 2000 resamples.
 * **In-cohort optimism**: the best signature *selected within* each
@@ -238,8 +240,8 @@ a post-hoc reassurance.
 
 ## 9. Deviations from the pre-specification
 
-Six. D1-D4 are corrections of implementation defects rather than changes of
-analytic intent; D5 and D6 are rules added after results existed. Each was found by a failing check and is covered by a test;
+Eight. D1-D4 are corrections of implementation defects rather than changes of
+analytic intent; D5 and D6 are rules added after results existed; D7 and D8 are changes to the signature library made in the re-implementation, also after the earlier results existed. Each was found by a failing check and is covered by a test;
 `docs/reproduction_report.md` gives the effect of each on the headline
 numbers.
 
@@ -297,6 +299,26 @@ could be scored from a single gene. Single-gene markers are unaffected. With 15 
 the rule would have removed 46 tests, 44 of them in VanDenEnde; in the 14 cohorts it
 removes 2 (`Tgd_Bindea_et_al` in Mariathasan, 2 of 6 genes; `Interferons_Li_et_al`
 in Liu, 5 of 17).
+
+**D7 -- direction rule widened (re-implementation).** The original session (5 July 2026)
+assigned a negative direction to 16 IOBR sets (`results/as_published_2026-07-05/signature_provenance.csv`
+in the OSF project). The name rule in `scripts/01_build_signatures.py` assigns it to 33. The 17 added
+sets are `CellCycle_Reg`, `Cell_cycle`, `DDR`, `Exhausted_CD8_Danaher_et_al`, `GPAGs`, `Histones`,
+`Homologous_recombination`, `Lymph_vessels_Bindea_et_al`, `Macrophages_Bindea_et_al`,
+`Macrophages_Rooney_et_al`, `Mast_cells_Bindea_et_al`, `Mismatch_Repair`,
+`Normal_mucosa_Bindea_et_al`, `PPAGs`, `SW480_cancer_cells_Bindea_et_al`,
+`T_cell_exhaustion_Peng_et_al` and `Treg_Rooney_et_al`. The change was made after the earlier
+results existed. Its effect was not isolated by a rerun; in the as-published reconstruction
+(15 negative sets), correcting the null alone gives about 28% of 1,463 tests.
+
+**D8 -- signature library rebuilt from upstream sources (re-implementation).** The original
+session hand-encoded the 12 canonical sets. This pipeline takes them from `bhklab/SignatureSets`.
+Consequences: `MHC_I` 7 -> 8 genes, `MHC_II` 7 -> 13, `Roh_immune` 33 -> 41; the 7-gene
+tertiary-lymphoid-structure list is dropped, the 9-gene list is kept as `TLS_Cabrita`, and the
+12-chemokine genes enter a second time as `TLS_12chemokine_Prabhakaran`; the T-cell-inflamed
+profile is the 18-gene list of Ayers 2017, where the original headline used the IOBR list of the
+same name. The IOBR roster is the union of 13 `sig_group` categories instead of 12, which adds
+two natural-killer-cell sets. See `docs/WHY_THE_NUMBERS.md`.
 
 No parameter was changed in order to move a number toward the manuscript.
 Where the pipeline and the paper disagree after these fixes, the

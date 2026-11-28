@@ -26,8 +26,11 @@ reports the corrected pipeline.
 
 > **Note, 2026-11-28.** A log of the original analysis session (185 numbered cells,
 > run on 5 July 2026) has since been located and deposited with the OSF project
-> (https://doi.org/10.17605/OSF.IO/EPM8Y, `code/as_run/`). It has not yet been compared
-> against the as-published reconstruction in this repository. Statements here and in the
+> (https://doi.org/10.17605/OSF.IO/EPM8Y, `code/as_run/`). It has since been compared
+> with the as-published reconstruction (29 November 2026): the log confirms that random sets were
+> scored without the signature's direction and that gene symbols were not harmonized; it shows 16
+> negative-direction sets, where the reconstruction inferred 15 (the sixteenth is
+> `TGFb_Family_Member_Receptor_Li_et_al`). Statements here and in the
 > configuration files that the original code was lost, or that the hand-encoded `MHC_I`
 > and `Roh_immune` gene lists were not recovered, describe what was known when the
 > reconstruction was done. The corrected pipeline, which the manuscript reports, does not
